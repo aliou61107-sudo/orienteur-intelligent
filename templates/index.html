@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orienteur Intelligent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="carte">
+        <h1>🎓 Orienteur Intelligent</h1>
+        <p>Réponds aux questions et on te recommande la meilleure filière !</p>
+
+        <form>
+            <div class="question">
+                <label>Tu aimes plutôt :</label>
+                <div class="option">
+                    <input type="radio" name="interet" value="tech">
+                    La technologie et les ordinateurs
+                </div>
+                <div class="option">
+                    <input type="radio" name="interet" value="gestion">
+                    La gestion et les chiffres
+                </div>
+                <div class="option">
+                    <input type="radio" name="interet" value="art">
+                    La créativité et le design
+                </div>
+            </div>
+
+            <div class="question">
+                <label>Ton niveau en maths :</label>
+                <div class="option">
+                    <input type="radio" name="maths" value="fort">
+                    Fort
+                </div>
+                <div class="option">
+                    <input type="radio" name="maths" value="moyen">
+                    Moyen
+                </div>
+                <div class="option">
+                    <input type="radio" name="maths" value="faible">
+                    Faible
+                </div>
+            </div>
+
+            <div class="question">
+                <label>Tu préfères travailler comment :</label>
+                <div class="option">
+                    <input type="radio" name="travail" value="seul">
+                    Seul devant un ordinateur
+                </div>
+                <div class="option">
+                    <input type="radio" name="travail" value="equipe">
+                    En équipe sur des projets
+                </div>
+                <div class="option">
+                    <input type="radio" name="travail" value="clients">
+                    Avec des clients et des gens
+                </div>
+            </div>
+
+            <div class="question">
+                <label>Ton rêve professionnel :</label>
+                <div class="option">
+                    <input type="radio" name="ambition" value="startup">
+                    Créer ma propre startup
+                </div>
+                <div class="option">
+                    <input type="radio" name="ambition" value="entreprise">
+                    Travailler dans une grande entreprise
+                </div>
+                <div class="option">
+                    <input type="radio" name="ambition" value="enseigner">
+                    Aider et enseigner aux autres
+                </div>
+            </div>
+
+            <button type="submit">Voir ma filière →</button>
+        </form>
+
+        <div id="resultat"></div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            fetch('/api/recommandation', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('resultat').innerHTML = `
+                    <h2>🎓 Ta filière recommandée</h2>
+                    <div class="resultat-filiere">${data.filiere}</div>
+                    <p>${data.raison}</p>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

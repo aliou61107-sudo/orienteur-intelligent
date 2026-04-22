@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Résultat - Orienteur Intelligent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="carte">
+        <h1>🎓 Ta filière recommandée</h1>
+        <div class="resultat-filiere">{{ filiere }}</div>
+        <p>{{ raison }}</p>
+        <a href="/">← Recommencer</a>
+    </div>
+</body>
+</html>
